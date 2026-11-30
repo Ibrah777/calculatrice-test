@@ -1,0 +1,19 @@
+name: Vérification
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compiler
+        run: dotnet build Calculatrice.sln --configuration Release --warnaserror
+      - name: Vérifier les calculs et la saisie
+        run: dotnet run --project tests --configuration Release --no-build
